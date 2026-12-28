@@ -1,0 +1,125 @@
+(() => {
+  const C = window.내용, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  // 이름
+  $("#name").textContent = C.이름;
+  $("[data-name]").textContent = C.이름;
+  $(".handle").textContent = C.아이디;
+  document.title = C.이름 + " 포트폴리오";
+
+  // 이름을 칸 너비에 꼭 맞춘다
+  const fit = () => [["#name", ".hero-side"], ["[data-name]", ".foot"]].forEach(([s, b]) => {
+    const el = $(s), box = $(b), hero = getComputedStyle(box).display === "contents" ? $(".hero") : box, cs = getComputedStyle(s === "#name" ? hero : el);
+    const room = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const range = document.createRange(); range.selectNodeContents(el);
+    el.style.animation = "none"; el.style.fontSize = "100px";
+    const w = range.getBoundingClientRect().width;
+    el.style.fontSize = Math.min(100 * room / (w + 3), s === "#name" ? (innerWidth < 900 ? innerWidth * .42 : innerHeight * .38) : innerHeight * .62) + "px"; el.style.animation = "";
+  });
+  fit(); addEventListener("resize", fit); document.fonts?.ready.then(fit);
+
+  const works = $("#works"), row = $("#viewerRow");
+  $$("[data-work]").forEach((w) => { if (C.보이기[w.dataset.work] === false) w.remove(); });
+
+  // 용도 고르기
+  for (const [key, v] of Object.entries(C.보기)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.view = key; b.textContent = v.버튼;
+    b.onclick = () => show(key, true);
+    row.append(b);
+  }
+
+  function contact(v) {
+    const list = $("#contactList"), c = C.연락처, rows = [];
+    for (const [name, mail] of [["네이버 메일", c.네이버메일], ["구글 메일", c.구글메일]])
+      if (mail) rows.push([name, mail, `mailto:${mail}?subject=${encodeURIComponent(v.메일제목)}`]);
+    if (c.디스코드) rows.push(["디스코드", c.디스코드]);
+    if (c.깃허브) rows.push(["GitHub", c.깃허브.replace(/^https?:\/\//, ""), c.깃허브]);
+    rows.push(["Harborlight Studio", "로블록스 그룹", "https://www.roblox.com/communities/513568474"]);
+    rows.push(["Build a Hotel", "공개한 게임", "https://www.roblox.com/games/96193887413080"]);
+    list.replaceChildren(...rows.map(([name, text, href], i) => {
+      const li = document.createElement("li"), a = document.createElement(href ? "a" : "div");
+      if (href) { a.href = href; if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; } }
+      if (i === 0) a.className = "main";
+      const b = document.createElement("b"), s = document.createElement("span");
+      b.textContent = name; s.textContent = text; a.append(b, s); li.append(a);
+      return li;
+    }));
+  }
+
+  function show(key, byUser) {
+    const v = C.보기[key];
+    $$("button", row).forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === key));
+    $("#intro").textContent = v.소개;
+    v.순서.forEach((id) => { const el = document.getElementById(id); if (el) works.append(el); });
+    $$("[data-note]").forEach((p) => { p.textContent = C.맡은일[p.dataset.note][key]; });
+    $("#h-services").textContent = v.제목;
+    $("#jobs").replaceChildren(...v.일.map(([t, d]) => {
+      const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = t; dd.textContent = d; div.append(dt, dd);
+      return div;
+    }));
+    $("#h-contact").textContent = v.연락제목;
+    $("#contactText").textContent = v.연락글;
+    contact(v);
+
+    const old = $("#heroPic");
+    if (old.getAttribute("src") === v.그림) old.style.objectPosition = v.그림위치 || "";
+    if (old.getAttribute("src") !== v.그림) {
+      const next = old.cloneNode();
+      next.src = v.그림; next.alt = v.그림설명; next.style.objectPosition = v.그림위치 || "";
+      old.removeAttribute("id"); old.alt = "";
+      old.before(next);
+      if (byUser && !still) { old.classList.add("leaving"); setTimeout(() => old.remove(), 600); } else old.remove();
+    }
+    if (byUser) {
+      const first = $("[data-work] h2", works);
+      $("#viewerNote").textContent = `${v.버튼}에 맞췄습니다. 첫 작품은 ${first ? first.textContent : "없음"}입니다.`;
+      try { history.replaceState(null, "", "?for=" + key); } catch { /* 파일로 열었을 때 막히는 브라우저가 있다 */ }
+    }
+  }
+
+  const asked = new URLSearchParams(location.search).get("for");
+  let current = C.보기[asked] ? asked : "roblox";
+  show(current, false);
+  row.addEventListener("click", (e) => { if (e.target.dataset.view) current = e.target.dataset.view; });
+
+  $("#copyLink").onclick = async (e) => {
+    const link = location.href.split(/[?#]/)[0] + "?for=" + current, btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(link); btn.textContent = "복사했습니다"; }
+    catch { prompt("이 주소를 복사하세요", link); }
+    setTimeout(() => { btn.textContent = "이 보기 링크 복사"; }, 2000);
+  };
+
+  // 호텔: 읽는 글에 맞춰 멈춰 있는 그림을 바꾼다
+  const beats = $$(".beat"), shots = $$(".stage img");
+  const beatWatch = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) shots.forEach((s, i) => s.classList.toggle("on", i === beats.indexOf(e.target)));
+  }), { rootMargin: "-50% 0px -50% 0px" });
+  beats.forEach((b) => beatWatch.observe(b));
+
+  // 들어오는 움직임
+  const groups = [".proof", ".proof ul", ".hotel-more", ".fish", ".beat", ".aqua-head", ".dive", ".aqua .row", ".pvp-text", ".pvp-grid", ".hover-text", ".phones", ".glow-cap", ".glow-grid", ".glow-shots", ".recoil-head", ".recoil-top", ".recoil-grid", ".dance-grid", ".dance-text", ".dance-stage", ".models-head", ".swords", ".machines", ".services-grid", ".how-head", ".how-list", ".contact-grid"];
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -6% 0px" });
+  // 화면 바로 아래까지 왔을 때만 숨긴다. 그보다 먼 내용은 늘 보이는 상태라 빈 화면이 생기지 않는다.
+  const near = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    near.unobserve(e.target);
+    if (e.boundingClientRect.top > innerHeight) { e.target.classList.add("in"); seen.observe(e.target); }
+  }), { rootMargin: "0px 0px 50% 0px" });
+  if (!still) groups.forEach((g) => $$(g).forEach((box) => [...box.children].forEach((el, i) => {
+    el.style.setProperty("--i", Math.min(i, 5)); near.observe(el);
+  })));
+
+  // 마우스로 끌어 보기
+  $$(".row").forEach((r) => {
+    let x = 0, from = 0, on = false;
+    r.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button) return; on = true; x = e.clientX; from = r.scrollLeft; r.classList.add("drag"); e.preventDefault(); r.focus({ preventScroll: true }); });
+    addEventListener("pointermove", (e) => { if (on) r.scrollLeft = from - (e.clientX - x); });
+    addEventListener("pointerup", () => { on = false; r.classList.remove("drag"); });
+  });
+})();
