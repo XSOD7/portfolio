@@ -100,6 +100,20 @@
   }), { rootMargin: "-50% 0px -50% 0px" });
   beats.forEach((b) => beatWatch.observe(b));
 
+  // 플레이 영상: 고른 영상을 같은 자리에서 바로 재생한다
+  const film = $("#filmVideo"), clips = $$(".film-row a");
+  clips.forEach((a) => a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (!a.hasAttribute("aria-current")) {
+      clips.forEach((b) => b.removeAttribute("aria-current"));
+      a.setAttribute("aria-current", "true");
+      film.poster = a.dataset.poster;
+      film.src = a.getAttribute("href");
+    }
+    film.play().catch(() => {});
+  }));
+
   // 들어오는 움직임
   const groups = [".proof", ".proof ul", ".hotel-more", ".fish", ".beat", ".aqua-head", ".dive", ".aqua .row", ".pvp-text", ".pvp-grid", ".hover-text", ".phones", ".glow-cap", ".glow-grid", ".glow-shots", ".recoil-head", ".recoil-top", ".recoil-grid", ".dance-grid", ".dance-text", ".dance-stage", ".models-head", ".swords", ".machines", ".services-grid", ".how-head", ".how-list", ".contact-grid"];
   const seen = new IntersectionObserver((es) => es.forEach((e) => {
