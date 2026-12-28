@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// 들어오거나 새로고침하면 늘 맨 위에서 시작한다. 주소에 남은 #표시와 이전 위치 때문에 화면이 저절로 내려가던 문제를 막는다
+history.scrollRestoration = "manual";
+if (location.hash) try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+</script>
 <title>장현 포트폴리오</title>
 <meta name="description" content="로블록스 게임, 3D 모델, 마인크래프트 서버, 휴대폰 웹 앱을 만드는 장현의 작업물입니다.">
 <link rel="icon" href="img/sword-storm.webp">
@@ -44,6 +49,36 @@
 
 <main id="works">
 
+<section class="work glow" id="glow" data-work="glow" aria-labelledby="h-glow">
+  <img class="glow-top" src="img/glow-cathedral.webp" alt="유리 성당 앞에 선 유리 봉황과 날개 달린 사슴" loading="lazy" width="1403" height="1080">
+  <div class="glow-cap wrap">
+    <div><h2 id="h-glow">등불지기</h2>
+    <p class="when">2026.12.23부터 제작 중. 혼자 제작</p></div>
+    <div>
+      <p class="lead">밤뿐인 마을에서 등불을 켜고, 모여드는 빛 생물을 조금만 더 기다렸다가 담는 로블록스 게임.</p>
+      <p data-note="glow"></p>
+      <ul class="tally">
+        <li><b>156종</b> 빛 생물</li>
+        <li><b>6곳</b> 이어진 지역</li>
+        <li><b>59개</b> 퀘스트</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/glow-wall-m.webp" width="1020" height="1360"><img src="img/glow-wall.webp" alt="용, 봉황, 곰, 고래, 문어 등 빛 생물과 주민 모델 48종" loading="lazy" width="2040" height="680"></picture><figcaption class="wrap">빛 생물과 주민 모델 가운데 48종</figcaption></figure>
+  <div class="glow-shots wrap">
+    <figure><img src="img/glow-tree.webp" alt="등불이 주렁주렁 달린 거대한 나무 앞의 곰과 여우" loading="lazy" width="1403" height="1080"><figcaption>천 등불 나무</figcaption></figure>
+    <figure><img src="img/glow-tower.webp" alt="불빛을 비추는 밤의 등대" loading="lazy" width="1403" height="1080"><figcaption>호수의 등대</figcaption></figure>
+    <figure><img src="img/glow-clock.webp" alt="시계탑 광장에 모인 생물과 주민" loading="lazy" width="1403" height="1080"><figcaption>시계탑 마을</figcaption></figure>
+  </div>
+  <div class="glow-grid wrap">
+    <figure class="glow-redo"><img src="img/glow-redo.webp" alt="다시 만들기 전과 후의 생물 모델을 위아래로 비교한 그림" loading="lazy" width="1840" height="1458"><figcaption>줄마다 위가 처음 모델, 아래가 다시 만든 모델</figcaption></figure>
+    <div class="glow-text">
+      <h3>다시 만든 생물 100종</h3>
+      <p>처음 모델은 몸은 같고 고리와 왕관만 달랐습니다. 이름만 들어도 떠오르는 모습이 되도록 하나씩 새로 만들었습니다.</p>
+    </div>
+  </div>
+</section>
+
 <section class="work hotel" id="hotel" data-work="hotel" aria-labelledby="h-hotel">
   <div class="hotel-main">
   <div class="stage" aria-hidden="true">
@@ -80,12 +115,54 @@
     </div>
   </div>
   </div>
-  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/hotel-wall-m.webp"><img src="img/hotel-wall.webp" alt="피아노와 샹들리에부터 풍차, 헬리콥터까지 호텔 게임 모델 60종" loading="lazy" width="2040" height="850"></picture><figcaption class="wrap">건설 부품과 마을 소품 가운데 60종. 검정, 흰색, 금색은 플레이어가 직접 색을 고르는 자리입니다.</figcaption></figure>
+  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/hotel-wall-m.webp" width="1020" height="1700"><img src="img/hotel-wall.webp" alt="피아노와 샹들리에부터 풍차, 헬리콥터까지 호텔 게임 모델 60종" loading="lazy" width="2040" height="850"></picture><figcaption class="wrap">건설 부품과 마을 소품 가운데 60종. 검정, 흰색, 금색은 플레이어가 직접 색을 고르는 자리입니다.</figcaption></figure>
   <div class="hotel-more wrap">
     <figure><img src="img/hotel-build.webp" alt="부품을 골라 호텔을 짓는 건설 화면" loading="lazy" width="1920" height="1079"><figcaption>부품 244종을 골라 직접 짓는 건설 화면</figcaption></figure>
     <figure><img src="img/hotel-tablet.webp" alt="직원, 창고, 상점을 관리하는 게임 속 태블릿" loading="lazy" width="1920" height="1080"><figcaption>직원과 창고, 장부를 보는 태블릿</figcaption></figure>
     <figure><img src="img/hotel-truck.webp" alt="눈 쌓인 도시를 달리는 배달 트럭" loading="lazy" width="1908" height="1045"><figcaption>물건을 싣고 도시를 달리는 트럭</figcaption></figure>
     <figure><img src="img/hotel-palm.webp" alt="야자수가 있는 유리 온실" loading="lazy" width="1236" height="837"><figcaption>후반에 짓는 야자수 온실</figcaption></figure>
+  </div>
+</section>
+
+<section class="work motion" id="motion" data-work="motion" aria-labelledby="h-motion">
+  <div class="motion-grid wrap">
+    <div class="motion-text">
+      <div><h2 id="h-motion">RPG 전투 모션</h2>
+      <p class="when">2026.12.28 – 2027.03.28 예정. 의뢰받은 작업, 모션과 코드 담당</p></div>
+      <p class="lead">로블록스 RPG의 공격, 스킬, 피격, 줍기를 온몸이 움직이는 동작으로 새로 만들고, 몬스터 26종의 동작까지 바꿨습니다.</p>
+      <p data-note="motion"></p>
+      <ul class="tally">
+        <li><b>12가지</b> 새 플레이어 동작</li>
+        <li><b>223개</b> 새 몬스터 동작</li>
+        <li><b>20→52도</b> 내려칠 때 숙이는 각도</li>
+      </ul>
+    </div>
+    <figure class="motion-main"><video class="loop" src="video/motion-attack.mp4" poster="img/motion-attack.webp" muted loop playsinline controls preload="none" width="1808" height="1104" aria-label="검과 지팡이 공격 모션 영상"></video><figcaption>검 3연타와 지팡이 공격, 9초</figcaption></figure>
+    <figure class="motion-all">
+      <picture>
+        <source media="(max-width:900px)" srcset="img/motion-all-m.webp" width="1200" height="1486">
+        <img src="img/motion-all.webp" alt="검으로 내려치고 가로로 베고, 지팡이를 휘두르고, 활을 당기고, 바닥의 것을 줍는 동작을 순간마다 나눠 한 장에 모은 그림" loading="lazy" width="2600" height="1348">
+      </picture>
+      <figcaption>내려치기, 가로 베기, 지팡이 휘두르기, 활 스킬, 줍기를 순간마다 나눠 본 모습</figcaption>
+    </figure>
+    <div class="motion-pair">
+      <figure><video class="loop" src="video/motion-skill.mp4" poster="img/motion-skill.webp" muted loop playsinline controls preload="none" width="1808" height="1104" aria-label="검, 활, 지팡이 스킬 모션 영상"></video><figcaption>직업별 스킬 6가지, 15초</figcaption></figure>
+      <figure><video class="loop" src="video/motion-pickup.mp4" poster="img/motion-pickup.webp" muted loop playsinline controls preload="none" width="616" height="560" aria-label="바닥의 아이템을 줍는 모션 영상"></video><figcaption>검, 지팡이, 활을 든 채 줍기, 10초</figcaption></figure>
+    </div>
+    <div class="mob-text">
+      <h3>몬스터 26종도 온몸으로</h3>
+      <p>대기, 걷기, 달리기, 공격, 피격, 죽음까지 다시 만들었습니다. 달리다가 맞으면 다리는 계속 달리고 윗몸만 움찔합니다.</p>
+      <p>휘던 칼과 지팡이는 뼈대를 새로 넣어 바로잡았습니다. 공격이 들어오는 순간은 그대로라 게임의 균형은 바뀌지 않습니다.</p>
+      <p class="small">몬스터 모델은 의뢰받은 게임의 것입니다.</p>
+    </div>
+    <figure class="motion-main"><video class="loop" src="video/motion-monster.mp4" poster="img/motion-monster.webp" muted loop playsinline controls preload="none" width="960" height="438" aria-label="몬스터 26종이 달려와 공격하고 맞고 쓰러지는 영상"></video><figcaption>26종이 차례로 달려와 싸우는 모습, 1분 31초</figcaption></figure>
+    <figure class="motion-all">
+      <picture>
+        <source media="(max-width:900px)" srcset="img/motion-mobs-m.webp" width="1200" height="1875">
+        <img src="img/motion-mobs.webp" alt="고블린, 늑대, 곰, 오우거, 기사, 거북, 전갈, 와이번 등 몬스터 26종이 공격하는 순간을 한 장에 모은 그림" loading="lazy" width="2600" height="650">
+      </picture>
+      <figcaption>몬스터 26종이 공격하는 순간</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -99,7 +176,7 @@
     </div>
   </div>
   <img class="bleed" src="img/aqua-shop.webp" alt="초록 차양이 달린 2층 물고기 가게와 물길" loading="lazy" width="1413" height="1039">
-  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/aqua-wall-m.webp"><img src="img/aqua-wall.webp" alt="집과 등대, 정자, 난파선, 산호, 잠수 장비 등 물고기 키우기 모델 60종" loading="lazy" width="2040" height="850"></picture><figcaption class="wrap">마을부터 바닷속까지, 직접 만든 모델 가운데 60종</figcaption></figure>
+  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/aqua-wall-m.webp" width="1020" height="1700"><img src="img/aqua-wall.webp" alt="집과 등대, 정자, 난파선, 산호, 잠수 장비 등 물고기 키우기 모델 60종" loading="lazy" width="2040" height="850"></picture><figcaption class="wrap">마을부터 바닷속까지, 직접 만든 모델 가운데 60종</figcaption></figure>
   <div class="dive wrap">
     <div class="dive-text">
       <h3>바닷속 모델 61종, 5분의 1 무게로</h3>
@@ -113,9 +190,17 @@
     <img src="img/dive-abyss.webp" alt="빛나는 버섯과 수정이 있는 심해" loading="lazy" width="1536" height="768">
     <img src="img/dive-whale.webp" alt="바위 사이에 누운 고래 뼈" loading="lazy" width="1536" height="768">
   </div>
+  <div class="folk wrap">
+    <div class="folk-text">
+      <h3>마을 사람 18명</h3>
+      <p>가게 직원과 도매상, 거리의 주민, 큰손님까지 얼굴과 머리, 옷과 소품을 모두 다르게 만들었습니다. 멀리 있는 사람은 가벼운 모델로 바뀝니다.</p>
+      <figure><img src="img/aqua-cat.webp" alt="청록 앞치마를 두른 고양이와 탕후루, 꼬치를 실은 간식 수레" loading="lazy" width="899" height="1080"><figcaption>간식 파는 고양이. 수레를 밀면 바퀴가 구르고, 물건은 하나씩 바꿔 놓을 수 있습니다</figcaption></figure>
+    </div>
+    <img src="img/aqua-npc.webp" alt="판매 직원, 사육사, 점장, 도매상, 대부호, 연구원, 관광객 등 마을 사람 18명이 거리에 줄지어 선 모습" loading="lazy" width="1493" height="1620">
+  </div>
   <div class="fish wrap">
     <div>
-      <h3>한 종마다 다섯 가지 무늬</h3>
+      <h3>물고기 22종, 종마다 다섯 가지 무늬</h3>
       <p>일반 무늬부터 돌연변이까지, 어릴 때와 다 자랐을 때의 모습도 따로 만들었습니다.</p>
       <h3>뼈를 넣고 헤엄까지</h3>
       <p>물고기마다 뼈 6개를 넣고, 종과 나이에 따라 헤엄치는 모습을 다르게 만들었습니다.</p>
@@ -132,6 +217,80 @@
     <img class="wide" src="img/aqua-shop-small.webp" alt="평평한 지붕의 작은 물고기 가게" loading="lazy" width="1413" height="1039">
   </div>
   <p class="row-note wrap small">나무와 일부 조경은 팀원이 만들었습니다.</p>
+</section>
+
+<section class="work dance" id="dance" data-work="dance" aria-labelledby="h-dance">
+  <div class="dance-grid wrap">
+    <div class="dance-text">
+      <div><h2 id="h-dance">Dance Battle Simulator</h2>
+      <p class="when">2026.12.27부터 제작 중. 팀에서 애니메이션과 GUI 담당</p></div>
+      <p class="lead">춤을 모아 무대에서 겨루는 로블록스 팀 게임.</p>
+      <p data-note="dance"></p>
+      <ul class="tally">
+        <li><b>32가지</b> 춤 동작</li>
+        <li><b>4가지</b> 색깔별 무대</li>
+      </ul>
+    </div>
+    <figure class="dance-gui"><img data-ui src="img/dance-gui.webp" alt="색깔별로 춤을 모으고 장착하는 내 춤 화면" loading="lazy" width="1754" height="1080"><figcaption>게임 속 내 춤 화면. 춤 32가지를 넣고, 글자와 색을 읽기 쉽게 다듬었습니다</figcaption></figure>
+    <div class="dance-stage">
+      <div class="dance-flow"><h3>춤이 시작되면 무대도 함께 움직입니다</h3>
+      <p>어두운 무대에 핀 조명이 켜지고, 박자마다 조명이 바뀌다가, 절정에서 레이저와 바닥 불빛이 터집니다. 마지막에는 춤추는 사람만 비춥니다. 백댄서 4명은 좌우로 맞춰 춤추고 관객은 응원봉을 흔듭니다.</p></div>
+      <figure><img src="img/dance-pink.webp" alt="분홍 하트 네온과 꽃잎 앞에서 백댄서와 춤추는 캐릭터" loading="lazy" width="1600" height="985"><figcaption>핑크, 하트와 꽃잎</figcaption></figure>
+      <figure><img src="img/dance-blue.webp" alt="파란 조명과 빛의 고리가 퍼지는 무대에서 춤추는 캐릭터" loading="lazy" width="1600" height="985"><figcaption>파랑, 박자마다 퍼지는 빛의 고리</figcaption></figure>
+      <figure><img src="img/dance-green.webp" alt="밤 도시 옥상의 초록 무대와 응원봉을 든 관객" loading="lazy" width="1600" height="985"><figcaption>초록, 관객석까지 물드는 무대</figcaption></figure>
+      <figure><img src="img/dance-rainbow.webp" alt="여러 색 조명과 바닥이 빛나는 무지개 무대" loading="lazy" width="1600" height="985"><figcaption>무지개, 모든 색이 도는 무대</figcaption></figure>
+      <p class="small dance-note">무대 맵과 게임 규칙은 팀원이 만들었습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work recoil" id="recoil" data-work="recoil" aria-labelledby="h-recoil">
+  <div class="recoil-head wrap">
+    <div><h2 id="h-recoil">반동 측정기</h2>
+    <p class="when">2026.11.17 – 11.18. 혼자 제작</p></div>
+    <div>
+      <p class="lead">게임 화면만 보고 총의 반동을 스스로 재는 Python 프로그램.</p>
+      <p data-note="recoil"></p>
+    </div>
+  </div>
+  <div class="recoil-top wrap">
+    <figure><img data-ui src="img/recoil-track.webp" alt="바닥 격자와 상자에서 찾은 점들이 움직인 방향을 빨간 선으로 그린 화면" loading="lazy" width="1280" height="720"><figcaption>두 화면에서 같은 점을 찾아 카메라가 얼마나 돌았는지 계산합니다</figcaption></figure>
+    <div class="recoil-num">
+      <p class="big"><span class="big-from">62.9°</span><span class="big-to">0.5°</span></p>
+      <p>30발을 쏘는 동안 화면이 62.9도 올라갑니다. 잰 값으로 보정한 뒤 다시 재면 어긋남이 0.5도 안쪽입니다.</p>
+      <p class="small">직접 만든 시험용 사격 게임에서 10번씩 쏜 평균입니다.</p>
+    </div>
+  </div>
+  <div class="recoil-grid wrap">
+    <div>
+      <h3>화면에서 30발을 셉니다</h3>
+      <p>화면이 올라가는 속도에서 봉우리를 찾아 한 발씩 가려냅니다. 화면을 한 바퀴 돌려 마우스 눈금도 스스로 맞춥니다.</p>
+      <img data-ui src="img/recoil-shots.webp" alt="30발의 누적 회전과 발마다 생긴 속도 봉우리를 보여 주는 그래프" loading="lazy" width="1210" height="990">
+    </div>
+    <div>
+      <h3>회전을 구하는 코드</h3>
+      <p>잘못 짝지어진 점을 걸러 내고, 맞는 점만으로 다시 계산합니다.</p>
+      <pre tabindex="0"><code>def ransac_rotation(a: np.ndarray, b: np.ndarray, thresh: float, iters: int = 300,
+                    rng=np.random.default_rng(0)):
+    for _ in range(iters):
+        i, j = rng.choice(n, 2, replace=False)
+        R = kabsch(a[[i, j]], b[[i, j]])
+        err = np.linalg.norm(a @ R.T - b, axis=1)
+        inl = err &lt; thresh
+        c = int(inl.sum())
+        if c &gt; best_cnt:
+            best_cnt, best = c, inl
+            if c &gt; 0.9 * n:
+                break
+    for _ in range(2):  # 인라이어로 다시 맞추기
+        R = kabsch(a[best], b[best])
+        err = np.linalg.norm(a @ R.T - b, axis=1)
+        best = err &lt; thresh
+        if best.sum() &lt; 3:
+            return None, None
+    return R, best</code></pre>
+    </div>
+  </div>
 </section>
 
 <section class="work pvp" id="pvp" data-work="pvp" aria-labelledby="h-pvp">
@@ -186,131 +345,6 @@
       <img data-ui src="img/hover-rune.webp" alt="룬 페이지를 고르는 휴대폰 화면" loading="lazy" width="800" height="1600">
       <img data-ui src="img/hover-champ.webp" alt="내 픽 차례에 챔피언을 고르는 휴대폰 화면" loading="lazy" width="600" height="1080">
       <img data-ui src="img/hover-chat.webp" alt="아군에게 빠른 메시지를 보내는 휴대폰 화면" loading="lazy" width="800" height="1600">
-    </div>
-  </div>
-</section>
-
-<section class="work glow" id="glow" data-work="glow" aria-labelledby="h-glow">
-  <img class="glow-top" src="img/glow-cathedral.webp" alt="유리 성당 앞에 선 유리 봉황과 날개 달린 사슴" loading="lazy" width="1403" height="1080">
-  <div class="glow-cap wrap">
-    <div><h2 id="h-glow">등불지기</h2>
-    <p class="when">2026.12.23부터 제작 중. 혼자 제작</p></div>
-    <div>
-      <p class="lead">밤뿐인 마을에서 등불을 켜고, 모여드는 빛 생물을 조금만 더 기다렸다가 담는 로블록스 게임.</p>
-      <p data-note="glow"></p>
-      <ul class="tally">
-        <li><b>156종</b> 빛 생물</li>
-        <li><b>6곳</b> 이어진 지역</li>
-        <li><b>59개</b> 퀘스트</li>
-      </ul>
-    </div>
-  </div>
-  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/glow-wall-m.webp"><img src="img/glow-wall.webp" alt="용, 봉황, 곰, 고래, 문어 등 빛 생물과 주민 모델 48종" loading="lazy" width="2040" height="680"></picture><figcaption class="wrap">빛 생물과 주민 모델 가운데 48종</figcaption></figure>
-  <div class="glow-shots wrap">
-    <figure><img src="img/glow-tree.webp" alt="등불이 주렁주렁 달린 거대한 나무 앞의 곰과 여우" loading="lazy" width="1403" height="1080"><figcaption>천 등불 나무</figcaption></figure>
-    <figure><img src="img/glow-tower.webp" alt="불빛을 비추는 밤의 등대" loading="lazy" width="1403" height="1080"><figcaption>호수의 등대</figcaption></figure>
-    <figure><img src="img/glow-clock.webp" alt="시계탑 광장에 모인 생물과 주민" loading="lazy" width="1403" height="1080"><figcaption>시계탑 마을</figcaption></figure>
-  </div>
-  <div class="glow-grid wrap">
-    <figure class="glow-redo"><img src="img/glow-redo.webp" alt="다시 만들기 전과 후의 생물 모델을 위아래로 비교한 그림" loading="lazy" width="1840" height="1458"><figcaption>줄마다 위가 처음 모델, 아래가 다시 만든 모델</figcaption></figure>
-    <div class="glow-text">
-      <h3>다시 만든 생물 100종</h3>
-      <p>처음 모델은 몸은 같고 고리와 왕관만 달랐습니다. 이름만 들어도 떠오르는 모습이 되도록 하나씩 새로 만들었습니다.</p>
-    </div>
-  </div>
-</section>
-
-<section class="work motion" id="motion" data-work="motion" aria-labelledby="h-motion">
-  <div class="motion-grid wrap">
-    <div class="motion-text">
-      <div><h2 id="h-motion">RPG 전투 모션</h2>
-      <p class="when">2026.12.28 – 2027.03.28 예정. 의뢰받은 작업, 모션과 코드 담당</p></div>
-      <p class="lead">로블록스 RPG의 공격, 스킬, 피격, 줍기를 온몸이 움직이는 동작으로 새로 만들었습니다.</p>
-      <p data-note="motion"></p>
-      <ul class="tally">
-        <li><b>12가지</b> 새로 만든 동작</li>
-        <li><b>20→52도</b> 내려칠 때 숙이는 각도</li>
-      </ul>
-    </div>
-    <figure class="motion-main"><video class="loop" src="video/motion-attack.mp4" poster="img/motion-attack.webp" muted loop playsinline controls preload="none" width="1808" height="1104" aria-label="검과 지팡이 공격 모션 영상"></video><figcaption>검 3연타와 지팡이 공격, 9초</figcaption></figure>
-    <figure class="motion-all">
-      <picture>
-        <source media="(max-width:900px)" srcset="img/motion-all-m.webp" width="1200" height="1486">
-        <img src="img/motion-all.webp" alt="검으로 내려치고 가로로 베고, 지팡이를 휘두르고, 활을 당기고, 바닥의 것을 줍는 동작을 순간마다 나눠 한 장에 모은 그림" loading="lazy" width="2600" height="1348">
-      </picture>
-      <figcaption>내려치기, 가로 베기, 지팡이 휘두르기, 활 스킬, 줍기를 순간마다 나눠 본 모습</figcaption>
-    </figure>
-    <div class="motion-pair">
-      <figure><video class="loop" src="video/motion-skill.mp4" poster="img/motion-skill.webp" muted loop playsinline controls preload="none" width="1808" height="1104" aria-label="검, 활, 지팡이 스킬 모션 영상"></video><figcaption>직업별 스킬 6가지, 15초</figcaption></figure>
-      <figure><video class="loop" src="video/motion-pickup.mp4" poster="img/motion-pickup.webp" muted loop playsinline controls preload="none" width="616" height="560" aria-label="바닥의 아이템을 줍는 모션 영상"></video><figcaption>검, 지팡이, 활을 든 채 줍기, 10초</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="work dance" id="dance" data-work="dance" aria-labelledby="h-dance">
-  <div class="dance-grid wrap">
-    <div class="dance-text">
-      <div><h2 id="h-dance">Dance Battle Simulator</h2>
-      <p class="when">2026.12.27부터 제작 중. 팀에서 애니메이션과 GUI 담당</p></div>
-      <p class="lead">춤을 모아 무대에서 겨루는 로블록스 팀 게임.</p>
-      <p data-note="dance"></p>
-    </div>
-    <img class="dance-gui" data-ui src="img/dance-gui.webp" alt="색깔별로 춤을 모으고 장착하는 내 춤 화면" loading="lazy" width="1754" height="1080">
-    <div class="dance-stage">
-      <h3>춤 색깔마다 다른 무대 이펙트</h3>
-      <figure><img src="img/dance-blue.webp" alt="파랑 이펙트와 함께 춤추는 캐릭터" loading="lazy" width="463" height="488"><figcaption>파랑</figcaption></figure>
-      <figure><img src="img/dance-green.webp" alt="초록 이펙트와 함께 춤추는 캐릭터" loading="lazy" width="463" height="488"><figcaption>초록</figcaption></figure>
-      <figure><img src="img/dance-pink.webp" alt="분홍 이펙트와 함께 춤추는 캐릭터" loading="lazy" width="463" height="488"><figcaption>분홍</figcaption></figure>
-      <figure><img src="img/dance-rainbow.webp" alt="무지개 이펙트와 함께 춤추는 캐릭터" loading="lazy" width="463" height="488"><figcaption>무지개</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="work recoil" id="recoil" data-work="recoil" aria-labelledby="h-recoil">
-  <div class="recoil-head wrap">
-    <div><h2 id="h-recoil">반동 측정기</h2>
-    <p class="when">2026.11.17 – 11.18. 혼자 제작</p></div>
-    <div>
-      <p class="lead">게임 화면만 보고 총의 반동을 스스로 재는 Python 프로그램.</p>
-      <p data-note="recoil"></p>
-    </div>
-  </div>
-  <div class="recoil-top wrap">
-    <figure><img data-ui src="img/recoil-track.webp" alt="바닥 격자와 상자에서 찾은 점들이 움직인 방향을 빨간 선으로 그린 화면" loading="lazy" width="1280" height="720"><figcaption>두 화면에서 같은 점을 찾아 카메라가 얼마나 돌았는지 계산합니다</figcaption></figure>
-    <div class="recoil-num">
-      <p class="big"><span class="big-from">62.9°</span><span class="big-to">0.5°</span></p>
-      <p>30발을 쏘는 동안 화면이 62.9도 올라갑니다. 잰 값으로 보정한 뒤 다시 재면 어긋남이 0.5도 안쪽입니다.</p>
-      <p class="small">직접 만든 시험용 사격 게임에서 10번씩 쏜 평균입니다.</p>
-    </div>
-  </div>
-  <div class="recoil-grid wrap">
-    <div>
-      <h3>화면에서 30발을 셉니다</h3>
-      <p>화면이 올라가는 속도에서 봉우리를 찾아 한 발씩 가려냅니다. 화면을 한 바퀴 돌려 마우스 눈금도 스스로 맞춥니다.</p>
-      <img data-ui src="img/recoil-shots.webp" alt="30발의 누적 회전과 발마다 생긴 속도 봉우리를 보여 주는 그래프" loading="lazy" width="1210" height="990">
-    </div>
-    <div>
-      <h3>회전을 구하는 코드</h3>
-      <p>잘못 짝지어진 점을 걸러 내고, 맞는 점만으로 다시 계산합니다.</p>
-      <pre tabindex="0"><code>def ransac_rotation(a: np.ndarray, b: np.ndarray, thresh: float, iters: int = 300,
-                    rng=np.random.default_rng(0)):
-    for _ in range(iters):
-        i, j = rng.choice(n, 2, replace=False)
-        R = kabsch(a[[i, j]], b[[i, j]])
-        err = np.linalg.norm(a @ R.T - b, axis=1)
-        inl = err &lt; thresh
-        c = int(inl.sum())
-        if c &gt; best_cnt:
-            best_cnt, best = c, inl
-            if c &gt; 0.9 * n:
-                break
-    for _ in range(2):  # 인라이어로 다시 맞추기
-        R = kabsch(a[best], b[best])
-        err = np.linalg.norm(a @ R.T - b, axis=1)
-        best = err &lt; thresh
-        if best.sum() &lt; 3:
-            return None, None
-    return R, best</code></pre>
     </div>
   </div>
 </section>

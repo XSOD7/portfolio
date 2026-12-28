@@ -10,7 +10,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:400 var(--body)/1.65 "Gothic A1","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.25em}
@@ -25,6 +25,7 @@ figcaption{margin-top:.625rem}
 .wrap{padding-inline:var(--m)}
 .skip{position:absolute;left:-999px}.skip:focus{left:var(--m);top:var(--m);z-index:9;background:var(--gold);color:var(--gold-ink);padding:.75rem 1rem}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
 ::selection{background:var(--gold);color:var(--gold-ink)}
 .btn{display:inline-flex;align-items:center;min-height:3.25rem;padding:.5rem 1.5rem;background:var(--gold);color:var(--gold-ink);font-weight:700;text-decoration:none;transition:transform .2s var(--ease),background-color .2s}
 .btn:hover{background:#ffd15e}.btn:active{transform:scale(.97)}
@@ -94,6 +95,10 @@ figcaption{margin-top:.625rem}
 .dive p{max-width:36em}.dive .small{margin-top:.75rem}
 .dive img{width:100%}.dive-main{grid-column:1/-1}
 .row-note{margin-top:1rem}
+.folk{display:grid;grid-template-columns:5fr 8fr;gap:clamp(1.5rem,3.4vw,3.25rem);align-items:stretch;margin-top:var(--gap)}
+.folk>img{width:100%}.folk-text{display:flex;flex-direction:column}.folk-text p{margin-top:.625rem;max-width:26em}
+.folk h3{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);letter-spacing:-.035em;line-height:1.15}
+.folk figure{margin-top:auto;padding-top:2rem}.folk figure img{width:100%}
 .fish{display:grid;grid-template-columns:5fr 8fr;gap:clamp(1.5rem,3.4vw,3.25rem);align-items:center;margin-top:var(--gap)}
 .fish img{width:100%}.fish h3{font-size:clamp(1.5rem,1.2rem + 1.1vw,2.125rem);letter-spacing:-.035em}
 .fish p{margin-top:.625rem;max-width:26em}.fish p+h3{margin-top:2.5rem}
@@ -150,14 +155,16 @@ figcaption{margin-top:.625rem}
 .motion-text{grid-column:1/6;display:grid;gap:1.375rem}.motion-text .tally{margin-top:1rem}
 .motion-main{grid-column:6/13}.motion video{display:block;width:100%;height:auto}
 .motion-all{grid-column:1/-1}.motion-all img{width:100%}
+.mob-text{grid-column:1/6;display:grid;gap:1rem;margin-top:clamp(1rem,3vw,3rem)}.mob-text h3{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);letter-spacing:-.035em;line-height:1.15}.mob-text p{max-width:32em}
 .motion-pair{grid-column:1/-1;display:grid;grid-template-columns:1.638fr 1.1fr;gap:var(--g)}
 
 /* Dance Battle */
 .dance{background:var(--gold);color:var(--gold-ink);padding-block:var(--gap)}
 .dance-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2.5rem,5vw,4.5rem) var(--g);align-items:center}
 .dance-text{grid-column:1/6;display:grid;gap:1.375rem}
-.dance-gui{grid-column:6/13;width:100%}
-.dance-stage{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem .75rem}.dance-stage h3{grid-column:1/-1}.dance-stage img{width:100%}
+.dance-gui{grid-column:6/13}.dance-gui img{width:100%}
+.dance-stage{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.75rem .75rem}.dance-stage img{width:100%}
+.dance-flow{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:.75rem;align-items:start;margin-bottom:.5rem}.dance-flow h3{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);letter-spacing:-.035em;line-height:1.15;max-width:11em}.dance-flow p{max-width:36em}.dance-note{grid-column:1/-1}.dance-text .tally{margin-top:1rem}
 
 /* 반동 측정기 */
 .recoil{background:#fff;padding-block:var(--gap)}
@@ -221,14 +228,14 @@ dd{margin:.375rem 0 0;max-width:36em}
   .hotel-main{grid-template-columns:1fr}.hotel{padding-block:var(--m) var(--gap)}
   .beat:last-child .beat-pic{aspect-ratio:1}.stage{display:none}.beat-pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:.5rem}
   .hotel-text{padding:0 var(--m)}.beat{min-height:0;padding-block:0;margin-bottom:4.5rem}.beat:last-child{margin-bottom:0}
-  .proof,.fish,.dive-text,.aqua-head,.models-head,.services-grid,.how-head,.how-list,.contact-grid,.glow-cap,.glow-grid,.glow-shots,.recoil-head,.recoil-top,.recoil-grid,.hover-grid{grid-template-columns:1fr;row-gap:1.25rem}
+  .proof,.folk,.fish,.dive-text,.aqua-head,.models-head,.services-grid,.how-head,.how-list,.contact-grid,.glow-cap,.glow-grid,.glow-shots,.recoil-head,.recoil-top,.recoil-grid,.hover-grid{grid-template-columns:1fr;row-gap:1.25rem}
   .bleed{height:auto;aspect-ratio:4/5}
   .aqua .row{height:52svh}
   .hotel-more figure:nth-child(n){grid-column:1/-1}.hotel-more{padding-top:4rem;padding-bottom:0}.hotel-more img{height:auto}
   .pvp-grid,.dance-grid,.motion-grid{row-gap:2.25rem}
-  .motion-text,.motion-main{grid-column:1/-1}.motion-pair{grid-template-columns:1fr;row-gap:2.25rem}
+  .motion-text,.motion-main,.mob-text{grid-column:1/-1}.motion-pair{grid-template-columns:1fr;row-gap:2.25rem}
   .pvp-text,.pvp-a,.pvp-b,.dance-text,.dance-gui,.dance-stage{grid-column:1/-1}
-  .dance-stage{grid-template-columns:1fr 1fr}
+  .dance-stage,.dance-flow{grid-template-columns:1fr}.dance-flow{row-gap:1rem}
   .film{margin-inline:calc(var(--m)*-1)}.film-row{padding-inline:var(--m)}.film-row a{min-height:3.25rem;padding:.5rem .75rem}
   .pvp-tall{grid-column:1/-1;order:-1;width:100%;height:auto;aspect-ratio:1}
   .pvp-d{grid-column:1/7}.pvp-e{grid-column:7/13}.pvp-f{grid-column:1/-1}.pvp-b{grid-column:1/8}.pvp-c{grid-column:8/13}.pvp-b img,.pvp-c img{aspect-ratio:1}
@@ -240,4 +247,4 @@ dd{margin:.375rem 0 0;max-width:36em}
   .foot{height:72svh}
 }
 @media(max-width:560px){.dive{grid-template-columns:1fr 1fr}.dive img:last-child{grid-column:1/-1}.nav a{font-size:var(--body)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .in{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .in{opacity:1;transform:none}}

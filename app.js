@@ -23,6 +23,15 @@
   const works = $("#works"), row = $("#viewerRow");
   $$("[data-work]").forEach((w) => { if (C.보이기[w.dataset.work] === false) w.remove(); });
 
+  // 메뉴: 주소에 #표시를 남기지 않고 그 자리로 간다
+  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+    const to = $(a.getAttribute("href"));
+    if (!to || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    to.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+    to.tabIndex = -1; to.focus({ preventScroll: true });
+  }));
+
   // 용도 고르기
   for (const [key, v] of Object.entries(C.보기)) {
     const b = document.createElement("button");
@@ -53,7 +62,8 @@
     const v = C.보기[key];
     $$("button", row).forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === key));
     $("#intro").textContent = v.소개;
-    v.순서.forEach((id) => { const el = document.getElementById(id); if (el) works.append(el); });
+    const want = v.순서.map((id) => document.getElementById(id)).filter(Boolean);
+    if (want.some((el, i) => el !== $$("[data-work]", works)[i])) works.append(...want);
     $$("[data-note]").forEach((p) => { p.textContent = C.맡은일[p.dataset.note][key]; });
     $("#h-services").textContent = v.제목;
     $("#jobs").replaceChildren(...v.일.map(([t, d]) => {
@@ -121,7 +131,7 @@
   if (!still) $$(".loop").forEach((v) => loops.observe(v));
 
   // 들어오는 움직임
-  const groups = [".proof", ".proof ul", ".hotel-more", ".fish", ".beat", ".aqua-head", ".dive", ".aqua .row", ".pvp-text", ".pvp-grid", ".hover-text", ".phones", ".glow-cap", ".glow-grid", ".glow-shots", ".recoil-head", ".recoil-top", ".recoil-grid", ".motion-grid", ".motion-text", ".dance-grid", ".dance-text", ".dance-stage", ".models-head", ".swords", ".machines", ".services-grid", ".how-head", ".how-list", ".contact-grid"];
+  const groups = [".proof", ".proof ul", ".hotel-more", ".folk", ".folk-text", ".fish", ".beat", ".aqua-head", ".dive", ".aqua .row", ".pvp-text", ".pvp-grid", ".hover-text", ".phones", ".glow-cap", ".glow-grid", ".glow-shots", ".recoil-head", ".recoil-top", ".recoil-grid", ".motion-grid", ".motion-text", ".mob-text", ".dance-grid", ".dance-text", ".dance-stage", ".models-head", ".swords", ".machines", ".services-grid", ".how-head", ".how-list", ".contact-grid"];
   const seen = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); }
   }), { rootMargin: "0px 0px -6% 0px" });
