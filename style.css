@@ -3,7 +3,7 @@
   --bg:#edf3f2;--ink:#10282b;--muted:#48605f;
   --teal:#0a4247;--teal-2:#125459;--pale:#eff5f3;--pale-2:#b9d0ce;
   --gold:#f2bd3d;--gold-ink:#2a1d02;
-  --brick:#5a1f18;--stone:#2b3134;--night:#111a2e;--deep:#255064;--sky:#d3e8ea;--clay:#c5cdce;
+  --brick:#5a1f18;--stone:#2b3134;--night:#111a2e;--deep:#255064;--sky:#d3e8ea;--clay:#c5cdce;--moss:#1c3a2c;
   --m:clamp(1.25rem,2.2vw,2rem);--g:clamp(.75rem,1.4vw,1.5rem);--gap:clamp(5.5rem,11vw,10rem);
   --small:clamp(.875rem,.85rem + .1vw,.9375rem);--body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
   --lead:clamp(1.25rem,1.1rem + .65vw,1.625rem);--head:clamp(2.25rem,1.4rem + 3.4vw,4.5rem);
@@ -144,6 +144,14 @@ figcaption{margin-top:.625rem}
 .glow-text{display:grid;gap:1.5rem}
 .glow-text h3{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);letter-spacing:-.035em;line-height:1.15}
 
+/* 전투 모션 */
+.motion{background:var(--moss);color:var(--pale);padding-block:var(--gap)}
+.motion-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2.5rem,5vw,4.5rem) var(--g);align-items:center}
+.motion-text{grid-column:1/6;display:grid;gap:1.375rem}.motion-text .tally{margin-top:1rem}
+.motion-main{grid-column:6/13}.motion video{display:block;width:100%;height:auto}
+.motion-cuts{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:1rem .5rem}.motion-cuts h3{grid-column:1/-1}.motion-cuts img{width:100%}
+.motion-pair{grid-column:1/-1;display:grid;grid-template-columns:1.638fr 1.1fr;gap:var(--g)}
+
 /* Dance Battle */
 .dance{background:var(--gold);color:var(--gold-ink);padding-block:var(--gap)}
 .dance-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2.5rem,5vw,4.5rem) var(--g);align-items:center}
@@ -217,7 +225,8 @@ dd{margin:.375rem 0 0;max-width:36em}
   .bleed{height:auto;aspect-ratio:4/5}
   .aqua .row{height:52svh}
   .hotel-more figure:nth-child(n){grid-column:1/-1}.hotel-more{padding-top:4rem;padding-bottom:0}.hotel-more img{height:auto}
-  .pvp-grid,.dance-grid{row-gap:2.25rem}
+  .pvp-grid,.dance-grid,.motion-grid{row-gap:2.25rem}
+  .motion-text,.motion-main{grid-column:1/-1}.motion-cuts{grid-template-columns:repeat(3,1fr)}.motion-pair{grid-template-columns:1fr;row-gap:2.25rem}
   .pvp-text,.pvp-a,.pvp-b,.dance-text,.dance-gui,.dance-stage{grid-column:1/-1}
   .dance-stage{grid-template-columns:1fr 1fr}
   .film{margin-inline:calc(var(--m)*-1)}.film-row{padding-inline:var(--m)}.film-row a{min-height:3.25rem;padding:.5rem .75rem}

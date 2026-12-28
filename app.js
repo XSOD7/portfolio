@@ -114,8 +114,14 @@
     film.play().catch(() => {});
   }));
 
+  // 모션 영상: 화면에 보일 때만 소리 없이 되풀이한다
+  const loops = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), { threshold: .35 });
+  if (!still) $$(".loop").forEach((v) => loops.observe(v));
+
   // 들어오는 움직임
-  const groups = [".proof", ".proof ul", ".hotel-more", ".fish", ".beat", ".aqua-head", ".dive", ".aqua .row", ".pvp-text", ".pvp-grid", ".hover-text", ".phones", ".glow-cap", ".glow-grid", ".glow-shots", ".recoil-head", ".recoil-top", ".recoil-grid", ".dance-grid", ".dance-text", ".dance-stage", ".models-head", ".swords", ".machines", ".services-grid", ".how-head", ".how-list", ".contact-grid"];
+  const groups = [".proof", ".proof ul", ".hotel-more", ".fish", ".beat", ".aqua-head", ".dive", ".aqua .row", ".pvp-text", ".pvp-grid", ".hover-text", ".phones", ".glow-cap", ".glow-grid", ".glow-shots", ".recoil-head", ".recoil-top", ".recoil-grid", ".motion-grid", ".motion-text", ".motion-cuts", ".dance-grid", ".dance-text", ".dance-stage", ".models-head", ".swords", ".machines", ".services-grid", ".how-head", ".how-list", ".contact-grid"];
   const seen = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); }
   }), { rootMargin: "0px 0px -6% 0px" });
