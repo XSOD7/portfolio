@@ -149,7 +149,7 @@ figcaption{margin-top:.625rem}
 .motion-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2.5rem,5vw,4.5rem) var(--g);align-items:center}
 .motion-text{grid-column:1/6;display:grid;gap:1.375rem}.motion-text .tally{margin-top:1rem}
 .motion-main{grid-column:6/13}.motion video{display:block;width:100%;height:auto}
-.motion-cuts{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:1rem .5rem}.motion-cuts h3{grid-column:1/-1}.motion-cuts img{width:100%}
+.motion-all{grid-column:1/-1}.motion-all img{width:100%}
 .motion-pair{grid-column:1/-1;display:grid;grid-template-columns:1.638fr 1.1fr;gap:var(--g)}
 
 /* Dance Battle */
@@ -226,7 +226,7 @@ dd{margin:.375rem 0 0;max-width:36em}
   .aqua .row{height:52svh}
   .hotel-more figure:nth-child(n){grid-column:1/-1}.hotel-more{padding-top:4rem;padding-bottom:0}.hotel-more img{height:auto}
   .pvp-grid,.dance-grid,.motion-grid{row-gap:2.25rem}
-  .motion-text,.motion-main{grid-column:1/-1}.motion-cuts{grid-template-columns:repeat(3,1fr)}.motion-pair{grid-template-columns:1fr;row-gap:2.25rem}
+  .motion-text,.motion-main{grid-column:1/-1}.motion-pair{grid-template-columns:1fr;row-gap:2.25rem}
   .pvp-text,.pvp-a,.pvp-b,.dance-text,.dance-gui,.dance-stage{grid-column:1/-1}
   .dance-stage{grid-template-columns:1fr 1fr}
   .film{margin-inline:calc(var(--m)*-1)}.film-row{padding-inline:var(--m)}.film-row a{min-height:3.25rem;padding:.5rem .75rem}
