@@ -41,6 +41,7 @@ figcaption{margin-top:.625rem}
 .nav{display:flex;justify-content:flex-end;align-items:center;gap:clamp(1rem,2vw,2rem)}
 .handle{margin-right:auto;font-weight:900;letter-spacing:-.02em}
 .nav a{text-decoration:none;font-weight:700;min-height:2.75rem;display:inline-flex;align-items:center}
+.nav a,.handle{white-space:nowrap}
 .nav a:hover{text-decoration:underline}
 .nav .nav-act{background:var(--pale);color:var(--teal);padding:.25rem 1.125rem}
 .nav .nav-act:hover{background:#fff;text-decoration:none}
@@ -246,5 +247,5 @@ dd{margin:.375rem 0 0;max-width:36em}
   .machines img{height:17rem}
   .foot{height:72svh}
 }
-@media(max-width:560px){.dive{grid-template-columns:1fr 1fr}.dive img:last-child{grid-column:1/-1}.nav a{font-size:var(--body)}}
+@media(max-width:560px){.dive{grid-template-columns:1fr 1fr}.dive img:last-child{grid-column:1/-1}.nav a{font-size:var(--body)}.nav a[href="#models"],.nav a[href="#services"]{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .in{opacity:1;transform:none}}

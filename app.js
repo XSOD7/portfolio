@@ -2,12 +2,18 @@
   const C = window.내용, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js");
+  // 영어판은 content-en.js의 말로 덮어쓴다
+  const T = {
+    제목: C.이름 + " 포트폴리오", 네이버메일: "네이버 메일", 구글메일: "구글 메일", 디스코드: "디스코드", 그룹: "로블록스 그룹", 공개한게임: "공개한 게임",
+    바뀜: (view, first) => `${view}에 맞췄습니다. 첫 작품은 ${first}입니다.`, 없음: "없음", 복사: "이 보기 링크 복사", 복사함: "복사했습니다", 복사하세요: "이 주소를 복사하세요",
+    ...C.말,
+  };
 
   // 이름
   $("#name").textContent = C.이름;
   $("[data-name]").textContent = C.이름;
   $(".handle").textContent = C.아이디;
-  document.title = C.이름 + " 포트폴리오";
+  document.title = T.제목;
 
   // 이름을 칸 너비에 꼭 맞춘다
   const fit = () => [["#name", ".hero-side"], ["[data-name]", ".foot"]].forEach(([s, b]) => {
@@ -42,12 +48,12 @@
 
   function contact(v) {
     const list = $("#contactList"), c = C.연락처, rows = [];
-    for (const [name, mail] of [["네이버 메일", c.네이버메일], ["구글 메일", c.구글메일]])
+    for (const [name, mail] of [[T.네이버메일, c.네이버메일], [T.구글메일, c.구글메일]])
       if (mail) rows.push([name, mail, `mailto:${mail}?subject=${encodeURIComponent(v.메일제목)}`]);
-    if (c.디스코드) rows.push(["디스코드", c.디스코드]);
+    if (c.디스코드) rows.push([T.디스코드, c.디스코드]);
     if (c.깃허브) rows.push(["GitHub", c.깃허브.replace(/^https?:\/\//, ""), c.깃허브]);
-    rows.push(["Harborlight Studio", "로블록스 그룹", "https://www.roblox.com/communities/513568474"]);
-    rows.push(["Build a Hotel", "공개한 게임", "https://www.roblox.com/games/96193887413080"]);
+    rows.push(["Harborlight Studio", T.그룹, "https://www.roblox.com/communities/513568474"]);
+    rows.push(["Build a Hotel", T.공개한게임, "https://www.roblox.com/games/96193887413080"]);
     list.replaceChildren(...rows.map(([name, text, href], i) => {
       const li = document.createElement("li"), a = document.createElement(href ? "a" : "div");
       if (href) { a.href = href; if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; } }
@@ -74,6 +80,8 @@
     $("#h-contact").textContent = v.연락제목;
     $("#contactText").textContent = v.연락글;
     contact(v);
+    const lang = $(".lang");
+    if (lang) lang.href = lang.getAttribute("href").split("?")[0] + "?for=" + key;
 
     const old = $("#heroPic");
     if (old.getAttribute("src") === v.그림) old.style.objectPosition = v.그림위치 || "";
@@ -86,21 +94,21 @@
     }
     if (byUser) {
       const first = $("[data-work] h2", works);
-      $("#viewerNote").textContent = `${v.버튼}에 맞췄습니다. 첫 작품은 ${first ? first.textContent : "없음"}입니다.`;
+      $("#viewerNote").textContent = T.바뀜(v.버튼, first ? first.textContent : T.없음);
       try { history.replaceState(null, "", "?for=" + key); } catch { /* 파일로 열었을 때 막히는 브라우저가 있다 */ }
     }
   }
 
   const asked = new URLSearchParams(location.search).get("for");
-  let current = C.보기[asked] ? asked : "roblox";
+  let current = C.보기[asked] ? asked : C.기본 || "roblox";
   show(current, false);
   row.addEventListener("click", (e) => { if (e.target.dataset.view) current = e.target.dataset.view; });
 
   $("#copyLink").onclick = async (e) => {
     const link = location.href.split(/[?#]/)[0] + "?for=" + current, btn = e.currentTarget;
-    try { await navigator.clipboard.writeText(link); btn.textContent = "복사했습니다"; }
-    catch { prompt("이 주소를 복사하세요", link); }
-    setTimeout(() => { btn.textContent = "이 보기 링크 복사"; }, 2000);
+    try { await navigator.clipboard.writeText(link); btn.textContent = T.복사함; }
+    catch { prompt(T.복사하세요, link); }
+    setTimeout(() => { btn.textContent = T.복사; }, 2000);
   };
 
   // 호텔: 읽는 글에 맞춰 멈춰 있는 그림을 바꾼다

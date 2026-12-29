@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+history.scrollRestoration = "manual";
+if (location.hash) try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+</script>
+<title>Janghyeon – Portfolio</title>
+<meta name="description" content="Roblox games, 3D models, Minecraft servers and mobile web apps by Janghyeon.">
+<link rel="alternate" hreflang="ko" href="https://xsod7.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://xsod7.github.io/portfolio/en.html">
+<link rel="icon" href="img/sword-storm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#works">Skip to the work</a>
+
+<header class="hero" id="top">
+  <div class="hero-pic"><img id="heroPic" src="img/glow-village.webp" width="1920" height="1080" alt="The night village in Glowkeeper, with glowing animals gathered around lanterns"></div>
+  <div class="hero-side">
+    <nav class="nav" aria-label="Main menu">
+      <span class="handle">OIOX_D</span><a href="#works">Work</a><a href="#models">Models</a><a href="#services">Services</a><a class="lang" href="./" lang="ko" hreflang="ko">한국어</a><a class="nav-act" href="#contact">Contact</a>
+    </nav>
+    <div class="hero-mid">
+      <p class="lead" id="intro">I make Roblox games end to end, from scripting and modeling to release. I am also building two games with teams.</p>
+      <fieldset class="viewer" id="viewer">
+        <legend>What brings you here?</legend>
+        <div class="viewer-row" id="viewerRow"></div>
+        <p class="viewer-note"><span id="viewerNote" role="status">Pick one to reorder the work and descriptions.</span> <button type="button" class="text-btn" id="copyLink">Copy link to this view</button></p>
+      </fieldset>
+    </div>
+    <h1 class="name" id="name">Janghyeon</h1>
+  </div>
+</header>
+
+<section class="proof wrap" aria-labelledby="h-proof">
+  <h2 id="h-proof">Built fast,<br>polished to the end</h2>
+  <ul>
+    <li><b>18 days</b><span>from starting the hotel game to releasing it on Roblox</span></li>
+    <li><b>16 days</b><span>to build a PvP server with 50 champions and 7 game modes</span></li>
+    <li><b>14</b><span>languages in the hotel game, covering 2,334 text strings</span></li>
+    <li><b>80%</b><span>fewer triangles after rebuilding the models for six underwater zones</span></li>
+  </ul>
+</section>
+
+<main id="works">
+
+<section class="work glow" id="glow" data-work="glow" aria-labelledby="h-glow">
+  <img class="glow-top" src="img/glow-cathedral.webp" alt="A glass phoenix and a winged deer in front of a glass cathedral" loading="lazy" width="1403" height="1080">
+  <div class="glow-cap wrap">
+    <div><h2 id="h-glow">Glowkeeper</h2>
+    <p class="when">In development since Dec 23, 2026. Solo project</p></div>
+    <div>
+      <p class="lead">A Roblox game set in a village where it is always night. Light a lantern, wait just a little longer as glowing creatures gather, then catch them.</p>
+      <p data-note="glow"></p>
+      <ul class="tally">
+        <li><b>156</b> glowing creatures</li>
+        <li><b>6</b> connected regions</li>
+        <li><b>59</b> quests</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/glow-wall-m.webp" width="1020" height="1360"><img src="img/glow-wall.webp" alt="48 models of glowing creatures and villagers, including a dragon, phoenix, bear, whale and octopus" loading="lazy" width="2040" height="680"></picture><figcaption class="wrap">48 of the creature and villager models</figcaption></figure>
+  <div class="glow-shots wrap">
+    <figure><img src="img/glow-tree.webp" alt="A bear and a fox in front of a giant tree hung with lanterns" loading="lazy" width="1403" height="1080"><figcaption>The Thousand Lantern Tree</figcaption></figure>
+    <figure><img src="img/glow-tower.webp" alt="A lighthouse shining at night" loading="lazy" width="1403" height="1080"><figcaption>The lighthouse on the lake</figcaption></figure>
+    <figure><img src="img/glow-clock.webp" alt="Creatures and villagers gathered in the clock tower square" loading="lazy" width="1403" height="1080"><figcaption>Clock tower village</figcaption></figure>
+  </div>
+  <div class="glow-grid wrap">
+    <figure class="glow-redo"><img src="img/glow-redo.webp" alt="Creature models before and after the rebuild, shown in pairs" loading="lazy" width="1840" height="1458"><figcaption>In each pair of rows, the first model is on top and the rebuilt one is below</figcaption></figure>
+    <div class="glow-text">
+      <h3>100 creatures, rebuilt</h3>
+      <p>The first models shared one body and differed only in their rings and crowns. I rebuilt them one by one so each creature looks like its name.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work hotel" id="hotel" data-work="hotel" aria-labelledby="h-hotel">
+  <div class="hotel-main">
+  <div class="stage" aria-hidden="true">
+    <img class="on" src="img/hotel-food.webp" alt="" loading="lazy" width="1920" height="1080">
+    <img src="img/hotel-night.webp" alt="" loading="lazy" width="1454" height="891">
+    <img src="img/hotel-icon.webp" alt="" loading="lazy" width="1024" height="1024">
+  </div>
+  <div class="hotel-text">
+    <div class="beat">
+      <img class="beat-pic" src="img/hotel-food.webp" alt="A busy food hall on the first floor of the hotel" loading="lazy" width="1920" height="1080">
+      <div><h2 id="h-hotel">Build a Hotel</h2>
+      <p class="when">Started Dec 7, 2026, released Dec 24. Solo project</p></div>
+      <p class="lead">A Roblox game where you build and run a small hotel and grow it into a resort. It is live on Roblox now.</p>
+      <p data-note="hotel"></p>
+      <a class="btn" href="https://www.roblox.com/games/96193887413080" target="_blank" rel="noopener">View on Roblox</a>
+    </div>
+    <div class="beat">
+      <img class="beat-pic" src="img/hotel-night.webp" alt="A large hotel at night with its windows lit" loading="lazy" width="1454" height="891">
+      <h3>Guests find their own way</h3>
+      <p class="big"><span class="big-from">55</span><span class="big-to">11<small>ms</small></span></p>
+      <p>Time to find the longest route in a packed 15-story hotel. I reworked the pathfinding and made it five times faster.</p>
+      <p>Guests check in, use their rooms and the restaurants, and show a speech bubble when something bothers them.</p>
+    </div>
+    <div class="beat">
+      <img class="beat-pic" src="img/hotel-icon.webp" alt="The Build a Hotel icon, with a bellhop and a builder giving each other a high five" loading="lazy" width="1024" height="1024">
+      <h3>Ready for release</h3>
+      <ul class="tally">
+        <li><b>14</b> languages</li>
+        <li><b>10</b> badges</li>
+        <li><b>6</b> game passes</li>
+        <li><b>16</b> shop products</li>
+      </ul>
+      <p>Players invite friends to build together, hire staff and haul supplies by truck. I prepared everything for release, including the icon and content rating.</p>
+    </div>
+  </div>
+  </div>
+  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/hotel-wall-m.webp" width="1020" height="1700"><img src="img/hotel-wall.webp" alt="60 models from the hotel game, from a piano and chandelier to a windmill and helicopter" loading="lazy" width="2040" height="850"></picture><figcaption class="wrap">60 of the building parts and town props. Black, white and gold mark the areas players can recolor.</figcaption></figure>
+  <div class="hotel-more wrap">
+    <figure><img src="img/hotel-build.webp" alt="The build screen, where players choose parts for the hotel" loading="lazy" width="1920" height="1079"><figcaption>The build screen, with 244 parts to choose from</figcaption></figure>
+    <figure><img src="img/hotel-tablet.webp" alt="The in-game tablet for managing staff, storage and the shop" loading="lazy" width="1920" height="1080"><figcaption>The tablet for staff, storage and accounts</figcaption></figure>
+    <figure><img src="img/hotel-truck.webp" alt="A delivery truck driving through a snowy city" loading="lazy" width="1908" height="1045"><figcaption>A truck hauling supplies through the city</figcaption></figure>
+    <figure><img src="img/hotel-palm.webp" alt="A glass greenhouse with palm trees" loading="lazy" width="1236" height="837"><figcaption>The palm greenhouse, unlocked late in the game</figcaption></figure>
+  </div>
+</section>
+
+<section class="work motion" id="motion" data-work="motion" aria-labelledby="h-motion">
+  <div class="motion-grid wrap">
+    <div class="motion-text">
+      <div><h2 id="h-motion">RPG Combat Animation</h2>
+      <p class="when">Dec 28, 2026 to Mar 28, 2027 (planned). Commissioned work, animation and code</p></div>
+      <p class="lead">New full-body attack, skill, hit and pickup animations for a Roblox RPG, plus new movement for 26 monsters.</p>
+      <p data-note="motion"></p>
+      <ul class="tally">
+        <li><b>12</b> new player animations</li>
+        <li><b>223</b> new monster animations</li>
+        <li><b>20→52°</b> forward lean on the downward slash</li>
+      </ul>
+    </div>
+    <figure class="motion-main"><video class="loop" src="video/motion-attack.mp4" poster="img/motion-attack.webp" muted loop playsinline controls preload="none" width="1808" height="1104" aria-label="Video of sword and staff attack animations"></video><figcaption>Three-hit sword combo and staff attack, 9 seconds</figcaption></figure>
+    <figure class="motion-all">
+      <picture>
+        <source media="(max-width:900px)" srcset="img/motion-all-m.webp" width="1200" height="1486">
+        <img src="img/motion-all.webp" alt="Frame-by-frame poses of a downward slash, side slash, staff swing, bow draw and ground pickup" loading="lazy" width="2600" height="1348">
+      </picture>
+      <figcaption>Downward slash, side slash, staff swing, bow skill and pickup, moment by moment</figcaption>
+    </figure>
+    <div class="motion-pair">
+      <figure><video class="loop" src="video/motion-skill.mp4" poster="img/motion-skill.webp" muted loop playsinline controls preload="none" width="1808" height="1104" aria-label="Video of sword, bow and staff skill animations"></video><figcaption>Six class skills, 15 seconds</figcaption></figure>
+      <figure><video class="loop" src="video/motion-pickup.mp4" poster="img/motion-pickup.webp" muted loop playsinline controls preload="none" width="616" height="560" aria-label="Video of a character picking up an item from the ground"></video><figcaption>Picking up items while holding a sword, staff or bow, 10 seconds</figcaption></figure>
+    </div>
+    <div class="mob-text">
+      <h3>26 monsters, animated head to toe</h3>
+      <p>I redid their idle, walk, run, attack, hit and death animations. When a monster is hit while running, its legs keep moving and only the upper body flinches.</p>
+      <p>I added new bones to fix swords and staffs that used to bend. Attacks still land at the same moment, so the game's balance is unchanged.</p>
+      <p class="small">The monster models belong to the client's game.</p>
+    </div>
+    <figure class="motion-main"><video class="loop" src="video/motion-monster.mp4" poster="img/motion-monster.webp" muted loop playsinline controls preload="none" width="960" height="438" aria-label="Video of 26 monsters charging, attacking, taking hits and falling"></video><figcaption>All 26 monsters in combat, one after another, 1 min 31 sec</figcaption></figure>
+    <figure class="motion-all">
+      <picture>
+        <source media="(max-width:900px)" srcset="img/motion-mobs-m.webp" width="1200" height="1875">
+        <img src="img/motion-mobs.webp" alt="26 monsters caught mid-attack, including a goblin, wolf, bear, ogre, knight, turtle, scorpion and wyvern" loading="lazy" width="2600" height="650">
+      </picture>
+      <figcaption>26 monsters at the moment of attack</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="work aqua" id="aqua" data-work="aqua" aria-labelledby="h-aqua">
+  <div class="aqua-head wrap">
+    <div><h2 id="h-aqua">Aqua Tycoon</h2>
+    <p class="when">In development since Dec 26, 2026. Team project, modeling</p></div>
+    <div>
+      <p class="lead">A Roblox team game about running an aquarium and raising fish.</p>
+      <p data-note="aqua"></p>
+    </div>
+  </div>
+  <img class="bleed" src="img/aqua-shop.webp" alt="A two-story fish shop with a green awning beside a canal" loading="lazy" width="1413" height="1039">
+  <figure class="wall"><picture><source media="(max-width:700px)" srcset="img/aqua-wall-m.webp" width="1020" height="1700"><img src="img/aqua-wall.webp" alt="60 models from Aqua Tycoon, including houses, a lighthouse, gazebo, shipwreck, coral and diving gear" loading="lazy" width="2040" height="850"></picture><figcaption class="wrap">60 of the models I made, from the village to the sea floor</figcaption></figure>
+  <div class="dive wrap">
+    <div class="dive-text">
+      <h3>61 underwater models at one fifth of the weight</h3>
+      <div>
+        <p>I rebuilt the shipwreck, temple, whale skeleton, coral and diving gear, then placed them across six zones. Storing color and shading in the models instead of using textures cut the total triangle count <strong>from 2.54 million to 520,000</strong>.</p>
+        <p class="small">These images are renders of the models.</p>
+      </div>
+    </div>
+    <img class="dive-main" src="img/dive-ship.webp" alt="A shipwreck with lit windows, coral and a treasure chest" loading="lazy" width="1536" height="768">
+    <img src="img/dive-temple.webp" alt="An underwater temple with glowing letters" loading="lazy" width="1536" height="768">
+    <img src="img/dive-abyss.webp" alt="The deep sea, with glowing mushrooms and crystals" loading="lazy" width="1536" height="768">
+    <img src="img/dive-whale.webp" alt="A whale skeleton lying between rocks" loading="lazy" width="1536" height="768">
+  </div>
+  <div class="folk wrap">
+    <div class="folk-text">
+      <h3>18 villagers</h3>
+      <p>Shop staff, wholesalers, locals and big spenders each have their own face, hair, clothes and props. Lighter models replace them at a distance.</p>
+      <figure><img src="img/aqua-cat.webp" alt="A cat in a teal apron with a snack cart of candied fruit and skewers" loading="lazy" width="899" height="1080"><figcaption>The snack cat. The cart's wheels turn when it is pushed, and each item on it can be swapped</figcaption></figure>
+    </div>
+    <img src="img/aqua-npc.webp" alt="18 villagers lined up on a street, including a shop clerk, fish keeper, manager, wholesaler, millionaire, researcher and tourist" loading="lazy" width="1493" height="1620">
+  </div>
+  <div class="fish wrap">
+    <div>
+      <h3>22 fish species, five patterns each</h3>
+      <p>Patterns range from common to mutant, with separate young and adult models.</p>
+      <h3>Rigged and swimming</h3>
+      <p>Each fish has six bones, and its swimming style changes with species and age.</p>
+    </div>
+    <img src="img/aqua-fish.webp" alt="A chart of saltwater fish patterns and growth stages" loading="lazy" width="1920" height="1360">
+  </div>
+  <div class="row" tabindex="0" role="region" aria-label="Aqua Tycoon gallery, swipe sideways to browse">
+    <img class="wide" src="img/aqua-gate.webp" alt="The village gate with fish ornaments, and a clock lighthouse" loading="lazy" width="1491" height="1080">
+    <div class="stack"><img src="img/aqua-dome.webp" alt="Inside the auction house, looking up at the glass dome" loading="lazy" width="1491" height="1080"><img src="img/aqua-gazebo.webp" alt="A gazebo with a fish-scale roof, and houses" loading="lazy" width="1491" height="1080"></div>
+    <img class="wide" src="img/aqua-night.webp" alt="The fountain square at night, with lights and cherry trees" loading="lazy" width="1920" height="1182">
+    <img class="wide" src="img/aqua-row.webp" alt="A street of houses with balconies and awnings" loading="lazy" width="1491" height="1080">
+    <div class="stack"><img src="img/aqua-auction.webp" alt="The front of the auction house, with columns and a dome" loading="lazy" width="1491" height="1080"><img src="img/aqua-door.webp" alt="The green door of the fish shop" loading="lazy" width="1413" height="1039"></div>
+    <img class="wide" src="img/aqua-cherry.webp" alt="A house with a rooftop garden, and a cherry tree" loading="lazy" width="1491" height="1080">
+    <img class="wide" src="img/aqua-shop-small.webp" alt="A small fish shop with a flat roof" loading="lazy" width="1413" height="1039">
+  </div>
+  <p class="row-note wrap small">The trees and some of the landscaping were made by a teammate.</p>
+</section>
+
+<section class="work dance" id="dance" data-work="dance" aria-labelledby="h-dance">
+  <div class="dance-grid wrap">
+    <div class="dance-text">
+      <div><h2 id="h-dance">Dance Battle Simulator</h2>
+      <p class="when">In development since Dec 27, 2026. Team project, animation and GUI</p></div>
+      <p class="lead">A Roblox team game about collecting dances and battling on stage.</p>
+      <p data-note="dance"></p>
+      <ul class="tally">
+        <li><b>32</b> dances</li>
+        <li><b>4</b> color-themed stages</li>
+      </ul>
+    </div>
+    <figure class="dance-gui"><img data-ui src="img/dance-gui.webp" alt="The My Dances screen, where players collect and equip dances by color" loading="lazy" width="1754" height="1080"><figcaption>The My Dances screen. I added 32 dances and made the text and colors easier to read</figcaption></figure>
+    <div class="dance-stage">
+      <div class="dance-flow"><h3>The stage moves with the dance</h3>
+      <p>A spotlight opens on a dark stage, the lights change with every beat, and lasers and floor lights burst at the climax. At the end, only the dancer stays lit. Four backup dancers move in mirrored formation while the crowd waves light sticks.</p></div>
+      <figure><img src="img/dance-pink.webp" alt="A character and backup dancers in front of pink neon hearts and petals" loading="lazy" width="1600" height="985"><figcaption>Pink, with hearts and petals</figcaption></figure>
+      <figure><img src="img/dance-blue.webp" alt="A character dancing on a stage with blue lights and spreading rings" loading="lazy" width="1600" height="985"><figcaption>Blue, with rings of light on every beat</figcaption></figure>
+      <figure><img src="img/dance-green.webp" alt="A green stage on a city rooftop at night, with a crowd holding light sticks" loading="lazy" width="1600" height="985"><figcaption>Green, with color reaching the crowd</figcaption></figure>
+      <figure><img src="img/dance-rainbow.webp" alt="A rainbow stage with multicolored lights and a glowing floor" loading="lazy" width="1600" height="985"><figcaption>Rainbow, cycling through every color</figcaption></figure>
+      <p class="small dance-note">The stage maps and game rules were made by teammates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work recoil" id="recoil" data-work="recoil" aria-labelledby="h-recoil">
+  <div class="recoil-head wrap">
+    <div><h2 id="h-recoil">Recoil Meter</h2>
+    <p class="when">Nov 17 to 18, 2026. Solo project</p></div>
+    <div>
+      <p class="lead">A Python program that measures a gun's recoil from the game screen alone.</p>
+      <p data-note="recoil"></p>
+    </div>
+  </div>
+  <div class="recoil-top wrap">
+    <figure><img data-ui src="img/recoil-track.webp" alt="Red lines showing how matched points on a floor grid and boxes moved" loading="lazy" width="1280" height="720"><figcaption>It matches the same points in two frames to work out how far the camera turned</figcaption></figure>
+    <div class="recoil-num">
+      <p class="big"><span class="big-from">62.9°</span><span class="big-to">0.5°</span></p>
+      <p>The view climbs 62.9 degrees over 30 shots. After correcting with the measured values, the remaining error is within 0.5 degrees.</p>
+      <p class="small">Average of 10 runs in a test shooting game I built myself.</p>
+    </div>
+  </div>
+  <div class="recoil-grid wrap">
+    <div>
+      <h3>Counting 30 shots on screen</h3>
+      <p>It separates each shot by finding peaks in how fast the view climbs. It also calibrates the mouse by turning the view one full circle.</p>
+      <img data-ui src="img/recoil-shots.webp" alt="A graph of total rotation over 30 shots, with a speed peak for each shot" loading="lazy" width="1210" height="990">
+    </div>
+    <div>
+      <h3>The code that finds the rotation</h3>
+      <p>It filters out wrongly matched points, then recalculates using only the good ones.</p>
+      <pre tabindex="0"><code>def ransac_rotation(a: np.ndarray, b: np.ndarray, thresh: float, iters: int = 300,
+                    rng=np.random.default_rng(0)):
+    for _ in range(iters):
+        i, j = rng.choice(n, 2, replace=False)
+        R = kabsch(a[[i, j]], b[[i, j]])
+        err = np.linalg.norm(a @ R.T - b, axis=1)
+        inl = err &lt; thresh
+        c = int(inl.sum())
+        if c &gt; best_cnt:
+            best_cnt, best = c, inl
+            if c &gt; 0.9 * n:
+                break
+    for _ in range(2):  # refit on inliers
+        R = kabsch(a[best], b[best])
+        err = np.linalg.norm(a @ R.T - b, axis=1)
+        best = err &lt; thresh
+        if best.sum() &lt; 3:
+            return None, None
+    return R, best</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="work pvp" id="pvp" data-work="pvp" aria-labelledby="h-pvp">
+  <div class="pvp-grid wrap">
+    <div class="pvp-text">
+      <div><h2 id="h-pvp">Ability PvP</h2>
+      <p class="when">Nov 18 to Dec 3, 2026, 16 days. Solo project</p></div>
+      <p class="lead">A Minecraft server where you pick a champion and fight. I made it to play with friends.</p>
+      <p data-note="pvp"></p>
+      <ul class="tally">
+        <li><b>50+</b> champions with unique skills</li>
+        <li><b>7</b> game modes</li>
+        <li><b>11</b> custom maps</li>
+        <li><b>67,000</b> lines of Java</li>
+      </ul>
+    </div>
+    <img class="pvp-tall" src="img/pvp-hall.webp" alt="The Hall of Champions, lined with banners on both sides" loading="lazy" width="1600" height="900">
+    <div class="film" id="film">
+      <video id="filmVideo" src="video/pvp-1.mp4" poster="img/pvp-video-1.webp" controls playsinline preload="none" width="2560" height="1440" aria-label="Ability PvP gameplay video"></video>
+      <div class="film-row">
+        <a href="video/pvp-1.mp4" data-poster="img/pvp-video-1.webp" aria-current="true"><b>Champion skills</b><span>1 min 32 sec</span></a>
+        <a href="video/pvp-2.mp4" data-poster="img/pvp-video-2.webp"><b>Lobby and menus</b><span>2 min 12 sec</span></a>
+        <a href="video/pvp-3.mp4" data-poster="img/pvp-video-3.webp"><b>Matches and dungeons</b><span>1 min 44 sec</span></a>
+      </div>
+    </div>
+    <figure class="pvp-a"><img src="img/pvp-ice.webp" alt="Fighting a boss in an ice dungeon" loading="lazy" width="1600" height="900"><figcaption>A dungeon with a different boss on each floor</figcaption></figure>
+    <figure class="pvp-b"><img src="img/pvp-casino.webp" alt="Inside a casino with red carpet" loading="lazy" width="1600" height="900"><figcaption>The casino, open between matches</figcaption></figure>
+    <figure class="pvp-c"><img src="img/pvp-hats.webp" alt="19 head cosmetics and 9 back cosmetics" loading="lazy" width="1610" height="1280"><figcaption>19 head cosmetics, 9 back cosmetics</figcaption></figure>
+    <figure class="pvp-d"><img src="img/pvp-casino-iso.webp" alt="Isometric cutaway of the casino interior" loading="lazy" width="720" height="468"><figcaption>The casino with its roof removed</figcaption></figure>
+    <figure class="pvp-e"><img src="img/pvp-cliff-iso.webp" alt="Isometric view of cliffs, a bridge and the casino building" loading="lazy" width="786" height="615"><figcaption>A bridge running to the edge of the cliff</figcaption></figure>
+    <figure class="pvp-f"><img src="img/pvp-maps.webp" alt="Six maps seen from above, from a Nether fortress to an ancient city" loading="lazy" width="940" height="690"><figcaption>Six custom maps from above</figcaption></figure>
+  </div>
+</section>
+
+<section class="work hover" id="hover" data-work="hover" aria-labelledby="h-hover">
+  <div class="hover-grid wrap">
+    <div class="hover-text">
+      <div><h2 id="h-hover">HOVER</h2>
+      <p class="when">Started Dec 2, 2026, still being updated. Solo project</p></div>
+      <p class="lead">A PC program that lets you control League of Legends champion select from your phone.</p>
+      <p data-note="hover"></p>
+      <ul class="plain">
+        <li>Accept matches, ban and pick champions</li>
+        <li>Find champions by typing only Korean initials</li>
+        <li>Apply recommended runes or build your own</li>
+        <li>Team chat and pick order swaps</li>
+        <li>Records saved per account, even on internet cafe PCs</li>
+      </ul>
+      <p class="small">This is a personal project and is not affiliated with Riot Games. The screens show a mock champion select made for testing.</p>
+    </div>
+    <div class="phones">
+      <img data-ui src="img/hover-rune.webp" alt="Phone screen for choosing a rune page" loading="lazy" width="800" height="1600">
+      <img data-ui src="img/hover-champ.webp" alt="Phone screen for choosing a champion on your turn" loading="lazy" width="600" height="1080">
+      <img data-ui src="img/hover-chat.webp" alt="Phone screen for sending quick messages to teammates" loading="lazy" width="800" height="1600">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="models" id="models" aria-labelledby="h-models">
+  <div class="models-head wrap"><h2 id="h-models">Game-ready models</h2><p>From a wooden sword to the sword of the eclipse, the shape and glow change with each tier.</p></div>
+  <div class="swords wrap">
+    <figure><img src="img/sword-wood.webp" alt="A cracked wooden sword" loading="lazy" width="1200" height="1200"><figcaption>Old Wood</figcaption></figure>
+    <figure><img src="img/sword-iron.webp" alt="An iron sword with a leather grip" loading="lazy" width="1200" height="1440"><figcaption>Iron Soldier</figcaption></figure>
+    <figure><img src="img/sword-royal.webp" alt="A knight's sword with golden wing ornaments" loading="lazy" width="1200" height="1200"><figcaption>Royal Knight</figcaption></figure>
+    <figure><img src="img/sword-storm.webp" alt="A sword with glowing blue runes" loading="lazy" width="1024" height="1536"><figcaption>Storm Rune</figcaption></figure>
+    <figure><img src="img/sword-eclipse.webp" alt="A sword set with a sun ornament" loading="lazy" width="1080" height="1440"><figcaption>Eclipse God</figcaption></figure>
+  </div>
+  <div class="row machines" tabindex="0" role="region" aria-label="Machine model gallery, swipe sideways to browse">
+    <figure><img src="img/geode-maste.webp" alt="A gem-processing machine with four lenses" loading="lazy" width="1200" height="900"><figcaption>Gem workshop, Geode House</figcaption></figure>
+    <figure><img src="img/deep-gravity.webp" alt="A cylindrical device holding a green orb" loading="lazy" width="768" height="768"><figcaption>Gravitational wave device, Deep Listen</figcaption></figure>
+    <figure><img src="img/geode-tromm.webp" alt="A rotating machine that sorts raw stones" loading="lazy" width="1200" height="900"><figcaption>Stone sorter, Geode House</figcaption></figure>
+    <figure><img src="img/deep-golden.webp" alt="A dish antenna with a gold rim" loading="lazy" width="768" height="768"><figcaption>Golden antenna, Deep Listen</figcaption></figure>
+    <figure><img src="img/geode-drill.webp" alt="A steel-frame drilling rig" loading="lazy" width="1200" height="900"><figcaption>Drilling rig, Geode House</figcaption></figure>
+    <figure><img src="img/deep-crt.webp" alt="A retro oscilloscope with a handle" loading="lazy" width="768" height="768"><figcaption>Oscilloscope, Deep Listen</figcaption></figure>
+    <figure><img src="img/deep-codex.webp" alt="A cabinet filled with cassette tapes" loading="lazy" width="768" height="768"><figcaption>Tape cabinet, Deep Listen</figcaption></figure>
+  </div>
+</section>
+
+<section class="services" id="services" aria-labelledby="h-services">
+  <div class="wrap services-grid">
+    <h2 id="h-services">What I can do on a team</h2>
+    <dl id="jobs"></dl>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="h-how">
+  <div class="wrap how-head">
+    <h2 id="h-how">How I work</h2>
+    <p class="lead">I take responsibility from planning through post-release updates. I set the standard first, then judge by measurements.</p>
+  </div>
+  <dl class="wrap how-list">
+    <div><dt>Planning and scope</dt><dd>I write down the core fun and what will not be built. Performance limits and completion criteria are also set before production.</dd></div>
+    <div><dt>Design and production</dt><dd>I keep server logic, screens and settings separate. I work in small steps and keep a history of every change.</dd></div>
+    <div><dt>Testing</dt><dd>After code checks and automated tests, I check the result in the game itself. Screens are reviewed at both PC and phone sizes.</dd></div>
+    <div><dt>Optimization</dt><dd>I measure triangle counts and draw calls, then compare the same scene before and after. I also prepare lighter models for slower devices.</dd></div>
+    <div><dt>Release and updates</dt><dd>I publish privately first for testing, fix what I find, then release. Updates continue after launch.</dd></div>
+    <div><dt>Use of AI</dt><dd>I use Claude Code and Gemini as production tools. I set the standard, review the results and redo anything that falls short.</dd></div>
+  </dl>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap contact-grid">
+    <h2 id="h-contact">Let's build it together</h2>
+    <div>
+      <p class="lead" id="contactText">Tell me about your team's game and the role you need.</p>
+      <ul class="contact-list" id="contactList"></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="img/aqua-isle.webp" alt="" loading="lazy" width="1491" height="1080">
+  <div class="foot-top wrap"><a href="#top">Back to top</a><p>The Aqua Tycoon village from above</p></div>
+  <p class="foot-name wrap" data-name>Janghyeon</p>
+</footer>
+
+<script src="content-en.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
