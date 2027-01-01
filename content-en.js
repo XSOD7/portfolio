@@ -30,7 +30,7 @@ window.내용 = {
   },
 
   // false로 바꾸면 그 작품이 사이트에서 빠집니다.
-  보이기: { hotel: true, aqua: true, pvp: true, hover: true, glow: true, motion: true, dance: true, recoil: true },
+  보이기: { wreck: true, hotel: true, aqua: true, pvp: true, hover: true, glow: true, motion: true, dance: true, recoil: true },
 
   보기: {
     client: {
@@ -38,7 +38,7 @@ window.내용 = {
       소개: "I build Roblox scripts, models and maps, Minecraft plugins and web apps on commission.",
       그림: "img/aqua-night.webp",
       그림설명: "The fountain square in Aqua Tycoon at night, with string lights, cherry trees and rows of houses",
-      순서: ["hotel", "motion", "aqua", "glow", "dance", "pvp", "hover", "recoil"],
+      순서: ["hotel", "wreck", "motion", "aqua", "glow", "dance", "pvp", "hover", "recoil"],
       제목: "What you can hire me for",
       일: [
         ["Roblox scripting", "Game systems, data saving, shops and UI. I build new features or add to an existing game."],
@@ -57,7 +57,7 @@ window.내용 = {
       그림: "img/glow-village.webp",
       그림위치: "36% 50%",
       그림설명: "The night village in Glowkeeper, with glowing animals gathered around lanterns",
-      순서: ["hotel", "glow", "motion", "aqua", "dance", "recoil", "pvp", "hover"],
+      순서: ["hotel", "wreck", "glow", "motion", "aqua", "dance", "recoil", "pvp", "hover"],
       제목: "What I can do on a team",
       일: [
         ["Scripting", "Server logic, data saving, shops, pathfinding and UI in Luau. My hotel game alone has over 100,000 lines."],
@@ -75,7 +75,7 @@ window.내용 = {
       소개: "I make Roblox games, Minecraft servers and mobile web apps, and I take them all the way to real use.",
       그림: "img/pvp-lobby.webp",
       그림설명: "The Ability PvP server lobby, a hilltop square with waterfalls",
-      순서: ["hover", "recoil", "pvp", "hotel", "glow", "motion", "aqua", "dance"],
+      순서: ["hover", "wreck", "recoil", "pvp", "hotel", "glow", "motion", "aqua", "dance"],
       제목: "Technologies I have used",
       일: [
         ["Luau", "The server, UI and data saving for a Roblox game of over 100,000 lines. Files are managed with Rojo and checked with StyLua and Selene."],
@@ -91,6 +91,11 @@ window.내용 = {
 
   // 작품마다 보는 사람에게 맞춰 달라지는 설명
   맡은일: {
+    wreck: {
+      roblox: "I am building all of it alone: combat, gear, the boss and the map. Swapping arms changes how you fight.",
+      dev: "The server checks every hit again. In tests with a 0.25-second delay, no fair hit was thrown away.",
+      client: "Gear, boss, town and island are all being built to one shared look.",
+    },
     hotel: {
       roblox: "I handled planning, scripting, shop setup and release on my own. It has 244 building parts.",
       dev: "The server decides all money, placement and guest behavior. The UI was designed for phones first.",

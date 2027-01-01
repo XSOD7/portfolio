@@ -12,7 +12,7 @@ window.내용 = {
   },
 
   // false로 바꾸면 그 작품이 사이트에서 빠집니다.
-  보이기: { hotel: true, aqua: true, pvp: true, hover: true, glow: true, motion: true, dance: true, recoil: true },
+  보이기: { wreck: true, hotel: true, aqua: true, pvp: true, hover: true, glow: true, motion: true, dance: true, recoil: true },
 
   보기: {
     roblox: {
@@ -21,7 +21,7 @@ window.내용 = {
       그림: "img/glow-village.webp",
       그림위치: "36% 50%", // 잘려 보일 때 왼쪽(0%)과 오른쪽(100%) 사이에서 맞춥니다
       그림설명: "등불지기의 밤 마을. 등불 주위에 빛나는 동물들이 모여 있다",
-      순서: ["glow", "hotel", "motion", "aqua", "dance", "recoil", "pvp", "hover"],
+      순서: ["glow", "wreck", "hotel", "motion", "aqua", "dance", "recoil", "pvp", "hover"],
       제목: "팀에서 맡을 수 있는 일",
       일: [
         ["스크립팅", "Luau로 서버 판정, 저장, 상점, 길찾기, 화면까지 만듭니다. 호텔 게임 하나에 Luau 10만 줄이 넘습니다."],
@@ -39,7 +39,7 @@ window.내용 = {
       소개: "로블록스 게임, 마인크래프트 서버, 휴대폰 웹 앱을 만듭니다. 만든 것은 실제로 쓰는 데까지 가져갑니다.",
       그림: "img/pvp-lobby.webp",
       그림설명: "능력자 PvP 서버의 로비. 폭포가 흐르는 언덕 위 광장",
-      순서: ["hover", "recoil", "pvp", "glow", "hotel", "motion", "aqua", "dance"],
+      순서: ["hover", "wreck", "recoil", "pvp", "glow", "hotel", "motion", "aqua", "dance"],
       제목: "써 본 기술",
       일: [
         ["Luau", "10만 줄이 넘는 로블록스 게임의 서버, 화면, 저장. Rojo로 파일을 관리하고 StyLua와 Selene으로 검사합니다."],
@@ -56,7 +56,7 @@ window.내용 = {
       소개: "로블록스 스크립팅과 모델링, 마인크래프트 플러그인, 웹 프로그램을 만들어 드립니다.",
       그림: "img/aqua-night.webp",
       그림설명: "물고기 키우기의 밤 분수 광장. 전구 줄과 벚나무 뒤로 집들이 늘어서 있다",
-      순서: ["aqua", "motion", "glow", "hotel", "hover", "recoil", "pvp", "dance"],
+      순서: ["aqua", "wreck", "motion", "glow", "hotel", "hover", "recoil", "pvp", "dance"],
       제목: "맡길 수 있는 일",
       일: [
         ["로블록스 스크립팅", "시스템, 저장, 상점, 화면. 새로 만들거나 있는 게임에 기능을 더합니다."],
@@ -73,6 +73,11 @@ window.내용 = {
 
   // 작품마다 보는 사람에게 맞춰 달라지는 설명
   맡은일: {
+    wreck: {
+      roblox: "전투, 장비, 보스, 맵까지 모두 직접 만들고 있습니다. 팔을 바꾸면 싸우는 방법도 바뀝니다.",
+      dev: "맞았는지는 서버가 다시 확인합니다. 0.25초 늦는 연결로 시험해도 제대로 맞힌 공격은 버려지지 않았습니다.",
+      client: "캐릭터 장비부터 보스, 마을, 섬까지 한 가지 분위기로 맞춰 만들고 있습니다.",
+    },
     hotel: {
       roblox: "기획, 스크립팅, 상점 등록, 공개까지 혼자 끝낸 게임입니다. 건설 부품만 244종입니다.",
       dev: "돈, 배치, 손님은 모두 서버가 판정합니다. 화면은 휴대폰을 먼저 생각하고 만들었습니다.",

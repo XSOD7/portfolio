@@ -3,7 +3,7 @@
   --bg:#edf3f2;--ink:#10282b;--muted:#48605f;
   --teal:#0a4247;--teal-2:#125459;--pale:#eff5f3;--pale-2:#b9d0ce;
   --gold:#f2bd3d;--gold-ink:#2a1d02;
-  --brick:#5a1f18;--stone:#2b3134;--night:#111a2e;--deep:#255064;--sky:#d3e8ea;--clay:#c5cdce;--moss:#1c3a2c;
+  --brick:#5a1f18;--stone:#2b3134;--night:#111a2e;--deep:#255064;--sky:#d3e8ea;--clay:#c5cdce;--moss:#1c3a2c;--sand:#bfb39c;--sand-ink:#211a10;
   --m:clamp(1.25rem,2.2vw,2rem);--g:clamp(.75rem,1.4vw,1.5rem);--gap:clamp(5.5rem,11vw,10rem);
   --small:clamp(.875rem,.85rem + .1vw,.9375rem);--body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
   --lead:clamp(1.25rem,1.1rem + .65vw,1.625rem);--head:clamp(2.25rem,1.4rem + 3.4vw,4.5rem);
@@ -150,6 +150,15 @@ figcaption{margin-top:.625rem}
 .glow-text{display:grid;gap:1.5rem}
 .glow-text h3{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);letter-spacing:-.035em;line-height:1.15}
 
+/* 기계 팔 액션 게임: 난파선 섬의 모래색 */
+.wreck{background:var(--sand);color:var(--sand-ink);padding-block:var(--gap)}
+.wreck-top{display:grid;grid-template-columns:5fr 8fr;gap:clamp(1.5rem,3.4vw,3.25rem);align-items:center;padding-right:0}
+.wreck-text{display:grid;gap:1.375rem}.wreck-text .tally{margin-top:1rem}
+.wreck-boss{width:100%;height:min(84svh,52rem);object-fit:cover;object-position:0 60%}
+.wreck-town{margin-top:clamp(3rem,6vw,5.5rem)}.wreck-town img{width:100%;height:min(96svh,64vw);object-fit:cover;object-position:50% 45%}
+.wreck-more{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem .75rem;margin-top:clamp(3rem,6vw,5.5rem)}.wreck-more img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.wreck-say{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:.75rem;align-items:start;margin-bottom:.5rem}.wreck-say h3{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.75rem);letter-spacing:-.035em;line-height:1.15}.wreck-say p{max-width:36em}
+
 /* 전투 모션 */
 .motion{background:var(--moss);color:var(--pale);padding-block:var(--gap)}
 .motion-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2.5rem,5vw,4.5rem) var(--g);align-items:center}
@@ -229,7 +238,8 @@ dd{margin:.375rem 0 0;max-width:36em}
   .hotel-main{grid-template-columns:1fr}.hotel{padding-block:var(--m) var(--gap)}
   .beat:last-child .beat-pic{aspect-ratio:1}.stage{display:none}.beat-pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:.5rem}
   .hotel-text{padding:0 var(--m)}.beat{min-height:0;padding-block:0;margin-bottom:4.5rem}.beat:last-child{margin-bottom:0}
-  .proof,.folk,.fish,.dive-text,.aqua-head,.models-head,.services-grid,.how-head,.how-list,.contact-grid,.glow-cap,.glow-grid,.glow-shots,.recoil-head,.recoil-top,.recoil-grid,.hover-grid{grid-template-columns:1fr;row-gap:1.25rem}
+  .proof,.wreck-top,.wreck-more,.wreck-say,.folk,.fish,.dive-text,.aqua-head,.models-head,.services-grid,.how-head,.how-list,.contact-grid,.glow-cap,.glow-grid,.glow-shots,.recoil-head,.recoil-top,.recoil-grid,.hover-grid{grid-template-columns:1fr;row-gap:1.25rem}
+  .wreck-top{padding-right:var(--m)}.wreck-boss{width:calc(100% + 2*var(--m));max-width:none;margin-left:calc(var(--m)*-1);height:auto;aspect-ratio:1;object-position:0 50%;order:-1}.wreck-town img{height:auto;aspect-ratio:1}
   .bleed{height:auto;aspect-ratio:4/5}
   .aqua .row{height:52svh}
   .hotel-more figure:nth-child(n){grid-column:1/-1}.hotel-more{padding-top:4rem;padding-bottom:0}.hotel-more img{height:auto}
